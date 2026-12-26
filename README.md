@@ -1,42 +1,19 @@
-UOSI
-====
+# UOSI — Universal OS Installer
 
-This is an universal OS installer targeting linux and bsd like distributions.
+Simplified universal OS installer for Linux distributions, designed for **KVM virtualization (disk images)**, **Incus**, and **LXC**, deploying from **online** repositories or **local ISO** packages.
 
-Planning stage
+## Supported Sources
+- **Online:** `dnf --installroot`, `debootstrap`, `pacstrap`, `apk`
+- **Local ISO:** Loopback-mounted `.iso` with offline `squashfs` / RPM / DEB extraction
 
-It is required because i found  fedora has no options for what i need for, arch os neither.
+## Supported Targets
+- **KVM (`qcow2` / `raw`):** GPT + EFI/BIOS partitioning, **GRUB 2** bootloader, `/etc/fstab`, and `cloud-init` / firstboot provisioning
+- **Incus / LXC:** Clean `rootfs.tar.xz` + `metadata.yaml` ready for `incus image import` or `lxc-create`
 
-Each distribution has his own installer but i feel uncomfortable with the install os and choices.
+## Quick Start
+```bash
+python3 uosi.py --distro fedora --version 43 --source online --target kvm --out fedora43.qcow2
+python3 uosi.py --distro debian --version bookworm --source iso --iso-path ./debian.iso --target incus --out debian-incus.tar.xz
+```
 
-Inspired from debian , manjaro, ubuntu, archlinux and others
-
-# Target
-- System Automation
-- Server deployment automation (CloudStack, OpenStack, xen-based hypervisors, maas)
-
-# Prerequisites for local build
--a working linux distribution with bash/php/python/perl scripts
-- the script will create a root archive for deployment using specified distribution. If internet connection is available
--- @todo allow deploy of the archive as 
-- the output could be 
--- rootfs as tar.gz image for deployment on 
--- an iso/usbimg with automated script to deploy on boot
--- an prep/deployer iso for network boot via nfs, configurable on role (roothost, bootonly), instalable
-
-
-
-# @Todo -> Online builder
-Some modules will be available to be deployed from a site. The script will create a task on the server and will inform the requester by email on completion. Undownloaded tasks will be deleted on 24h schedule.
-User input:
- - source distribution and version (autoupdate from distro site)
- - output mode (rootfs, autoinstall for iso|usbimage, prep distro (dhcp+tfs for boot))
- -captcha
- -email to receive result
-
-More option for each output will come.
-
-The module can  be deployed on premise/cloud/etc.
-# Enterprise version
-
-This module will allow the online /deployable server  to be used in an enterprise environment
+See [PLAN.md](PLAN.md) for the implementation roadmap.
